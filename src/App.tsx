@@ -1,17 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { HeroV2 } from './components/HeroV2';
 import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { Education } from './components/Education';
+import { Certifications } from './components/Certifications';
 import { Footer } from './components/Footer';
-import { NodeMeshCanvas } from './components/NodeMesh';
+import { Contact } from './components/Contact';
+import { TechBackground } from './components/TechBackground';
+import { ScrollReveal } from './components/ScrollReveal';
 import './index.css';
 
-function App() {
+function AppContent() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -34,34 +38,62 @@ function App() {
 
   if (!mounted) {
     return (
-      <div style={{ minHeight: '100vh', background: 'var(--bg-pitch)' }}>
-        <div id="canvas-container" />
-      </div>
+      <div style={{ minHeight: '100vh', background: 'var(--bg-pitch)' }} />
     );
   }
 
   return (
     <>
-      {/* 3D Background Canvas */}
-      <div id="canvas-container" aria-hidden="true">
-        <NodeMeshCanvas reducedMotion={reducedMotion} />
-      </div>
+      {/* Tech Background */}
+      <TechBackground />
 
       {/* Header */}
       <Header onNavClick={handleNavClick} />
 
       {/* Main Content */}
       <main style={{ position: 'relative', zIndex: 10 }}>
-        <Hero onScrollTo={handleNavClick} />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Education />
+        <HeroV2 />
+        
+        {/* Projects Section */}
+        <ScrollReveal delay={100} threshold={0.05}>
+          <Projects />
+        </ScrollReveal>
+
+        {/* Experience Section */}
+        <ScrollReveal delay={100} threshold={0.05}>
+          <Experience />
+        </ScrollReveal>
+
+        {/* Certifications Section */}
+        <ScrollReveal delay={100} threshold={0.05}>
+          <Certifications />
+        </ScrollReveal>
+
+        {/* Skills Section */}
+        <ScrollReveal delay={100} threshold={0.05}>
+          <Skills />
+        </ScrollReveal>
+
+        {/* Education Section */}
+        <ScrollReveal delay={100} threshold={0.05}>
+          <Education />
+        </ScrollReveal>
+
+        {/* Contact Section */}
+        <Contact />
       </main>
 
       {/* Footer */}
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 

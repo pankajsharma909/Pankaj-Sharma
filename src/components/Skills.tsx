@@ -153,7 +153,7 @@ export function Skills() {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '8rem 2rem',
+        padding: '5rem 2rem',
         maxWidth: 1200,
         margin: '0 auto',
         width: '100%',
@@ -268,7 +268,7 @@ export function Skills() {
             style={{
               opacity: isVisible(`skill-${category.id}`) ? 1 : 0,
               transform: isVisible(`skill-${category.id}`) ? 'translateY(0)' : 'translateY(30px)',
-              transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${catIndex * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${catIndex * 0.08}s`,
+              transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${catIndex * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${catIndex * 0.08}s, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease`,
               background: 'rgba(255, 255, 255, 0.02)',
               border: '1px solid var(--border-subtle)',
               borderRadius: 16,
@@ -279,6 +279,16 @@ export function Skills() {
             }}
             role="tabpanel"
             aria-labelledby={`tab-${category.id}`}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--accent-blue)';
+              e.currentTarget.style.boxShadow = 'var(--shadow-glow-blue)';
+              e.currentTarget.style.transform = 'translateY(-4px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border-subtle)';
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
             {/* Category Header */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -392,13 +402,13 @@ export function Skills() {
           </div>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '3rem', fontWeight: 700, color: 'var(--text-pure)', lineHeight: 1 }}>
-              4+
+              1
             </div>
             <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Years Experience</div>
           </div>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '3rem', fontWeight: 700, color: 'var(--accent-gold)', lineHeight: 1 }}>
-              2
+              4
             </div>
             <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Major Projects</div>
           </div>

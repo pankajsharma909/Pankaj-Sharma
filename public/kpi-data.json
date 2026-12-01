@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-11-29T10:30:00Z",
+  "version": 1,
+  "kpis": {
+    "mae": {
+      "value": 5.58,
+      "label": "MAE",
+      "unit": "",
+      "description": "Mean Absolute Error",
+      "trend": -0.02,
+      "history": [6.12, 5.98, 5.85, 5.72, 5.65, 5.58, 5.52, 5.48, 5.45, 5.42, 5.39, 5.36, 5.33, 5.31, 5.29, 5.27, 5.25, 5.23, 5.21, 5.19, 5.17, 5.15, 5.13, 5.11]
+    },
+    "mape": {
+      "value": 4.41,
+      "label": "MAPE",
+      "unit": "%",
+      "description": "Mean Absolute Percentage Error",
+      "trend": -0.03,
+      "history": [5.23, 5.01, 4.89, 4.75, 4.62, 4.54, 4.48, 4.42, 4.38, 4.34, 4.31, 4.27, 4.24, 4.21, 4.18, 4.15, 4.12, 4.09, 4.06, 4.03, 4.01, 3.98, 3.95, 3.92]
+    },
+    "errorReduction": {
+      "value": 78,
+      "label": "ERROR REDUCTION",
+      "unit": "%",
+      "description": "vs Baseline Models",
+      "trend": 0.05,
+      "history": [45, 52, 58, 63, 67, 70, 72, 74, 75, 76, 77, 77, 78, 78, 79, 79, 79, 80, 80, 80, 81, 81, 81, 82]
+    },
+    "r2Score": {
+      "value": 92.56,
+      "label": "R² SCORE",
+      "unit": "%",
+      "description": "Coefficient of Determination",
+      "trend": 0.02,
+      "history": [78.2, 81.5, 83.8, 85.4, 86.7, 87.8, 88.6, 89.3, 89.9, 90.4, 90.8, 91.1, 91.4, 91.6, 91.8, 92.0, 92.1, 92.2, 92.3, 92.4, 92.45, 92.5, 92.53, 92.56]
+    }
+  }
+}

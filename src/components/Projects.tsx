@@ -113,6 +113,7 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [visibleCards, setVisibleCards] = useState<Set<string>>(new Set());
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useRef(false);
 
   useEffect(() => {
@@ -120,9 +121,10 @@ export function Projects() {
     reducedMotion.current = mediaQuery.matches;
   }, []);
 
+  // Create observer
   useEffect(() => {
     if (reducedMotion.current) {
-      setVisibleCards(new Set(projects.map(p => p.id)));
+      setVisibleCards(new Set(['projects-header', ...projects.map(p => p.id)]));
       return;
     }
 
@@ -137,12 +139,26 @@ export function Projects() {
       { threshold: 0.1, rootMargin: '50px' }
     );
 
+    // Observe header via ref
+    if (headerRef.current) {
+      observerRef.current.observe(headerRef.current);
+    }
+
+    // Observe project cards
     document.querySelectorAll('.project-card').forEach((card) => {
       observerRef.current?.observe(card);
     });
 
     return () => observerRef.current?.disconnect();
   }, []);
+
+  // Re-observe cards when they're added to DOM
+  useEffect(() => {
+    if (reducedMotion.current || !observerRef.current) return;
+    document.querySelectorAll('.project-card').forEach((card) => {
+      observerRef.current?.observe(card);
+    });
+  }, [projects]);
 
   const isVisible = (id: string) => visibleCards.has(id) || reducedMotion.current;
 
@@ -152,7 +168,7 @@ export function Projects() {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '8rem 2rem',
+        padding: '0.5rem 2rem',
         maxWidth: 1200,
         margin: '0 auto',
         width: '100%',
@@ -161,9 +177,10 @@ export function Projects() {
       aria-labelledby="projects-title"
     >
       <div
+        ref={headerRef}
         style={{
           maxWidth: 800,
-          marginBottom: '4rem',
+          marginBottom: '2.5rem',
           opacity: isVisible('projects-header') ? 1 : 0,
           transform: isVisible('projects-header') ? 'translateY(0)' : 'translateY(30px)',
           transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -182,7 +199,7 @@ export function Projects() {
             marginBottom: '1rem',
           }}
         >
-          Selected Projects
+          Projects & Research
         </h2>
         <p
           style={{
@@ -192,7 +209,7 @@ export function Projects() {
             fontWeight: 400,
           }}
         >
-          End-to-end ML systems from research to production — hybrid ensembles, forecasting pipelines, and interactive dashboards.
+          End-to-end ML systems, hybrid ensemble forecasting, and production-grade research from concept to deployment.
         </p>
       </div>
 
@@ -214,7 +231,7 @@ export function Projects() {
             style={{
               opacity: isVisible(project.id) ? 1 : 0,
               transform: isVisible(project.id) ? 'translateY(0)' : 'translateY(40px)',
-              transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s`,
+              transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease`,
               background: 'rgba(255, 255, 255, 0.02)',
               border: '1px solid var(--border-subtle)',
               borderRadius: 16,
@@ -231,6 +248,16 @@ export function Projects() {
             tabIndex={0}
             role="listitem"
             aria-label={`View ${project.title} details`}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--accent-blue)';
+              e.currentTarget.style.boxShadow = 'var(--shadow-glow-blue)';
+              e.currentTarget.style.transform = 'translateY(-4px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border-subtle)';
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
             <div
               style={{

@@ -94,7 +94,7 @@ export function Experience() {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '8rem 2rem',
+        padding: '5rem 2rem',
         maxWidth: 1200,
         margin: '0 auto',
         width: '100%',
@@ -357,7 +357,7 @@ export function Experience() {
             style={{
               opacity: isVisible(`ach-${index}`) ? 1 : 0,
               transform: isVisible(`ach-${index}`) ? 'translateY(0)' : 'translateY(40px)',
-              transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.15}s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.15}s`,
+              transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.15}s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.15}s, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease`,
               padding: '2rem',
               background: 'rgba(255, 255, 255, 0.02)',
               border: '1px solid var(--border-subtle)',
@@ -366,6 +366,16 @@ export function Experience() {
               overflow: 'hidden',
             }}
             role="listitem"
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--accent-blue)';
+              e.currentTarget.style.boxShadow = 'var(--shadow-glow-blue)';
+              e.currentTarget.style.transform = 'translateY(-4px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border-subtle)';
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
             <div
               style={{
@@ -469,6 +479,7 @@ export function Experience() {
                       fontSize: '0.875rem',
                       fontWeight: 500,
                       color: 'var(--accent-blue-light)',
+                      fontFamily: 'var(--font-mono)',
                     }}
                   >
                     View Paper

@@ -386,7 +386,7 @@ export function Footer() {
 
           {/* Copyright */}
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', textAlign: 'center', marginTop: '1rem' }}>
-            © {new Date().getFullYear()} Pankaj Sharma. Built with React, Three.js & R3F.
+            © {new Date().getFullYear()} Pankaj Sharma.
           </p>
         </div>
       </div>

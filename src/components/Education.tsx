@@ -32,13 +32,13 @@ const education: EducationItem[] = [
       'Co-authored IEEE-format research paper (2026) on hybrid forecasting framework',
       'Core coursework: Machine Learning, Deep Learning, Data Mining, Statistical Analysis, Cloud Computing, Software Engineering',
     ],
-    cgpa: '8.5/10',
+    cgpa: '8.10/10',
   },
   {
     degree: 'BCA',
     field: 'Bachelor of Computer Applications',
-    institution: 'Galgotias University',
-    location: 'Greater Noida, Uttar Pradesh, India',
+    institution: 'BBD University',
+    location: 'Lucknow, Uttar Pradesh, India',
     period: '2021 – 2024',
     highlights: [
       'Final Year Project: Crop Yield Prediction System using CatBoost regression (92.56% R²)',
@@ -107,7 +107,7 @@ export function Education() {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '8rem 2rem',
+        padding: '5rem 2rem',
         maxWidth: 1200,
         margin: '0 auto',
         width: '100%',
@@ -353,11 +353,21 @@ export function Education() {
           style={{
             opacity: isVisible('languages') ? 1 : 0,
             transform: isVisible('languages') ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease',
             padding: '2rem',
             background: 'rgba(255, 255, 255, 0.02)',
             border: '1px solid var(--border-subtle)',
             borderRadius: 16,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = 'var(--accent-blue)';
+            e.currentTarget.style.boxShadow = 'var(--shadow-glow-blue)';
+            e.currentTarget.style.transform = 'translateY(-4px)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = 'var(--border-subtle)';
+            e.currentTarget.style.boxShadow = 'none';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
@@ -414,11 +424,21 @@ export function Education() {
           style={{
             opacity: isVisible('interests') ? 1 : 0,
             transform: isVisible('interests') ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s',
+            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease',
             padding: '2rem',
             background: 'rgba(255, 255, 255, 0.02)',
             border: '1px solid var(--border-subtle)',
             borderRadius: 16,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = 'var(--accent-blue)';
+            e.currentTarget.style.boxShadow = 'var(--shadow-glow-blue)';
+            e.currentTarget.style.transform = 'translateY(-4px)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = 'var(--border-subtle)';
+            e.currentTarget.style.boxShadow = 'none';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
@@ -482,7 +502,7 @@ export function Education() {
           style={{
             opacity: isVisible('location') ? 1 : 0,
             transform: isVisible('location') ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
+            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease',
             padding: '2rem',
             background: 'rgba(255, 255, 255, 0.02)',
             border: '1px solid var(--border-subtle)',
@@ -491,6 +511,16 @@ export function Education() {
             flexDirection: 'column',
             justifyContent: 'center',
             textAlign: 'center',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = 'var(--accent-blue)';
+            e.currentTarget.style.boxShadow = 'var(--shadow-glow-blue)';
+            e.currentTarget.style.transform = 'translateY(-4px)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = 'var(--border-subtle)';
+            e.currentTarget.style.boxShadow = 'none';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
           <div
