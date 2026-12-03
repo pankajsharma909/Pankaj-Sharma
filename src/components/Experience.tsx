@@ -94,7 +94,7 @@ export function Experience() {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '5rem 2rem',
+        padding: 'clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem)',
         maxWidth: 1200,
         margin: '0 auto',
         width: '100%',

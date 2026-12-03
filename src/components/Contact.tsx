@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
+import './Contact.css';
 
 interface FormData {
   name: string;

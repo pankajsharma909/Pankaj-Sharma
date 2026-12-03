@@ -43,11 +43,14 @@ export function Header({ onNavClick }: HeaderProps) {
       }
       navigationTriggered.current = false;
     }
+    // Don't reset body styles in cleanup when navigation was triggered
     return () => {
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.top = '';
+      if (!navigationTriggered.current) {
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+      }
     };
   }, [mobileOpen]);
 
@@ -81,7 +84,10 @@ export function Header({ onNavClick }: HeaderProps) {
   const handleNavClick = (href: string) => {
     navigationTriggered.current = true;
     if (onNavClick) {
-      onNavClick(href);
+      // Small delay to allow menu close animation to start before scrolling
+      setTimeout(() => {
+        onNavClick(href);
+      }, 50);
     }
     setMobileOpen(false);
   };
@@ -95,7 +101,7 @@ export function Header({ onNavClick }: HeaderProps) {
         left: 0,
         right: 0,
         zIndex: 1000,
-        padding: '1rem 2rem',
+        padding: 'clamp(0.75rem, 1.5vw, 1rem) clamp(1rem, 3vw, 2rem)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -330,10 +336,13 @@ export function Header({ onNavClick }: HeaderProps) {
             justifyContent: 'center',
             width: 44,
             height: 44,
+            minWidth: 44,
+            minHeight: 44,
             borderRadius: 8,
             background: 'rgba(255, 255, 255, 0.05)',
             border: '1px solid var(--border-subtle)',
             color: 'var(--text-pure)',
+            flexShrink: 0,
           }}
           className="mobile-menu-btn"
         >
@@ -358,16 +367,16 @@ export function Header({ onNavClick }: HeaderProps) {
           className="mobile-nav"
           style={{
             position: 'fixed',
-            top: '80px',
-            left: '1rem',
-            right: '1rem',
-            maxWidth: 'calc(100vw - 2rem)',
+            top: '70px',
+            left: 'clamp(0.75rem, 2vw, 1rem)',
+            right: 'clamp(0.75rem, 2vw, 1rem)',
+            maxWidth: 'calc(100vw - clamp(1.5rem, 4vw, 2rem))',
             background: 'linear-gradient(135deg, rgba(10, 12, 18, 0.95), rgba(15, 18, 28, 0.98))',
             backdropFilter: 'blur(30px)',
             border: '1px solid rgba(6, 182, 212, 0.2)',
-            borderRadius: '20px',
+            borderRadius: '16px',
             zIndex: 999,
-            padding: '1.5rem',
+            padding: '1.25rem',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.5rem',
@@ -376,7 +385,7 @@ export function Header({ onNavClick }: HeaderProps) {
               '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
             transformStyle: 'preserve-3d',
             perspective: '1000px',
-            maxHeight: 'calc(100vh - 100px)',
+            maxHeight: 'calc(100dvh - 85px)',
             overflowY: 'auto',
             overscrollBehavior: 'contain',
           }}
@@ -396,6 +405,9 @@ export function Header({ onNavClick }: HeaderProps) {
                 color: 'var(--text-pure)',
                 textDecoration: 'none',
                 padding: '1rem 1.25rem',
+                minHeight: '48px',
+                display: 'flex',
+                alignItems: 'center',
                 borderRadius: '12px',
                 background: 'rgba(255, 255, 255, 0.02)',
                 border: '1px solid transparent',
@@ -433,6 +445,9 @@ export function Header({ onNavClick }: HeaderProps) {
                 color: 'var(--text-pure)', 
                 background: 'rgba(255, 255, 255, 0.05)',
                 padding: '1rem 1.25rem',
+                minHeight: '48px',
+                display: 'flex',
+                alignItems: 'center',
                 borderRadius: '12px',
                 border: '1px solid var(--border-subtle)', 
                 cursor: 'pointer',
@@ -463,6 +478,9 @@ export function Header({ onNavClick }: HeaderProps) {
                 color: '#0A0C12', 
                 background: 'linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark))',
                 padding: '1rem 1.25rem',
+                minHeight: '48px',
+                display: 'flex',
+                alignItems: 'center',
                 borderRadius: '12px',
                 border: 'none', 
                 cursor: 'pointer',

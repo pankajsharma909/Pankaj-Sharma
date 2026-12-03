@@ -82,6 +82,20 @@ function AppContent() {
         {/* Contact Section */}
         <Contact />
       </main>
+      
+      {/* Smooth scroll polyfill for older browsers */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            // Smooth scroll polyfill for browsers that don't support it
+            if (!('scrollBehavior' in document.documentElement.style)) {
+              const script = document.createElement('script');
+              script.src = 'https://cdn.jsdelivr.net/npm/smoothscroll-polyfill@0.4.4/dist/smoothscroll.min.js';
+              document.head.appendChild(script);
+            }
+          `
+        }}
+      />
 
       {/* Footer */}
       <Footer />

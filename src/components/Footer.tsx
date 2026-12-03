@@ -105,7 +105,7 @@ export function Footer() {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '5rem 2rem 3rem',
+        padding: 'clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem) clamp(2rem, 4vw, 3rem)',
         borderTop: '1px solid var(--border-subtle)',
         background: 'rgba(13, 17, 26, 0.5)',
         backdropFilter: 'blur(20px)',
